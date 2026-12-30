@@ -1,0 +1,6 @@
+target/
+data/
+*.db
+*.sqlite
+*.sqlite3
+dependency-reduced-pom.xml

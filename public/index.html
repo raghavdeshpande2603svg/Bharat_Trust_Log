@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bharat Trust Log</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="emblem">BTL</div><div><strong>Bharat Trust Log</strong><small>Imperium Transparency</small></div></div>
+    <nav>
+      <button class="nav active" data-page="overview">Overview</button>
+      <button class="nav" data-page="issue">Department Dashboard</button>
+      <button class="nav" data-page="citizen">Citizen Verify</button>
+      <button class="nav" data-page="explorer">Transparency Log</button>
+      <button class="nav" data-page="monitor">Independent Monitor</button>
+      <button class="nav" data-page="attack">Attack Console</button>
+    </nav>
+    <div class="prototype">SYNTHETIC DEMONSTRATION<br><b>NOT FOR PRODUCTION</b></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">NATIONAL DIGITAL RECORDS</p><h1 id="pageTitle">System Overview</h1></div><div class="status"><span></span> Ledger operational</div></header>
+    <section id="overview" class="page active">
+      <div class="hero">
+        <div><p class="eyebrow saffron">TRANSPARENCY INFRASTRUCTURE</p><h2>Every government record,<br><em>independently verifiable.</em></h2><p class="vision-quote" id="visionQuote">Trust every record. Verify every change.</p><p>Append-only cryptographic audit logging for synthetic government-issued digital records.</p><button class="primary" onclick="showPage('citizen')">Verify a document</button></div>
+        <div class="seal"><div class="ring">Bharat<br><b>Trust</b><br>Log</div></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <article class="panel usage-panel">
+        <div class="panel-heading"><div><h3>Protected records across departments</h3><p class="muted">Synthetic demo records only — no real citizen data is stored.</p></div><label class="chart-filter">Group by<select id="usageMetric"><option value="department">Department</option><option value="category">Record type</option><option value="status">Status</option></select></label></div>
+        <div id="usageChart" class="usage-chart" aria-live="polite"></div>
+        <div id="usageDetails" class="chart-details">Select a bar to inspect its synthetic record count.</div>
+      </article>
+      <div class="panel-grid">
+        <article class="panel"><h3>Latest checkpoint</h3><div id="latestCheckpoint" class="checkpoint"></div></article>
+        <article class="panel"><h3>Recent audit events</h3><div id="recentAudit" class="timeline"></div></article>
+      </div>
+    </section>
+    <section id="issue" class="page">
+      <article class="panel issuance-panel">
+        <p class="eyebrow saffron">DEPARTMENT WORKSPACE</p>
+        <h2>Document Issuance &amp; QR Receipt Generation</h2>
+        <p class="muted">Register a synthetic certificate, anchor its hash in the transparency log, and create a citizen verification receipt.</p>
+        <form id="registrationForm">
+          <div class="registration-grid">
+            <label>Citizen Full Name<input id="holder" name="holder" placeholder="Synthetic Citizen" required maxlength="120"></label>
+            <label>Certificate ID<input id="certificateId" value="Generated on registration" readonly></label>
+            <label>Document Type<select id="category" name="category" required><option value="Domicile Certificate">Domicile</option><option value="Income Certificate">Income</option><option value="Caste Certificate">Caste</option><option value="Birth Certificate">Birth Certificate</option><option value="Land Record Extract">Land Record</option><option value="Other">Other</option></select></label>
+            <label>Issuing Department<select id="department" name="department" required><option value="REV">Revenue Department</option><option value="MUN">Municipal Corporation</option><option value="EDU">Education Department</option><option value="RTI">Public Information / RTI Department</option></select></label>
+            <label>District<input id="district" name="district" placeholder="Synthetic district" required maxlength="100"></label>
+            <label>Issue Date<input id="issueDate" name="issueDate" type="date" required></label>
+            <label>Expiry Date <span class="muted">(optional)</span><input id="expiryDate" name="expiryDate" type="date"></label>
+            <label class="upload-field">Upload Certificate PDF<input id="certificatePdf" name="certificatePdf" type="file" accept="application/pdf,.pdf"><small class="muted">Synthetic demo PDFs only · 1 MB maximum</small></label>
+            <label class="remarks-field">Additional Remarks<textarea id="remarks" name="remarks" rows="3" maxlength="500" placeholder="Optional notes for this synthetic record"></textarea></label>
+          </div>
+          <div class="registration-actions"><p class="muted">Registration creates a new immutable version and signed checkpoint.</p><button class="primary" id="issueButton" type="submit">Register Document</button></div>
+        </form>
+        <div id="issueResult" aria-live="polite"></div>
+        <div id="receiptPreview" class="receipt-preview" hidden></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading registered-heading"><div><h3>Registered Documents</h3><p class="muted">Search and filter department registrations.</p></div><div class="document-filters"><input id="documentSearch" type="search" placeholder="Search ID, name, or type"><select id="documentStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="ISSUED">Issued</option><option value="CORRECTED">Corrected</option><option value="REVOKED">Revoked</option></select></div></div>
+        <div id="issuedRecords" class="table-wrap"></div>
+        <div id="documentDetails" aria-live="polite"></div>
+      </article>
+      <details class="panel legacy-document-actions"><summary>Correction and revocation actions</summary><label>Document ID<input id="actionDocumentId" placeholder="BTL-0001"></label><label>Reason<input id="actionReason" value="Synthetic correction"></label><div class="button-row"><button id="correctButton" type="button">Correct record</button><button class="danger" id="revokeButton" type="button">Revoke record</button></div></details>
+    </section>
+    <section id="citizen" class="page">
+      <article class="verify-card panel">
+        <p class="eyebrow saffron">PUBLIC VERIFICATION PORTAL</p><h2>Verify a government document</h2>
+        <div class="verify-input"><input id="verifyId" placeholder="Enter document ID, e.g. BTL-0001"><button class="primary" id="verifyButton">Verify cryptographically</button></div>
+        <input type="file" id="receiptFile" accept=".json,application/json">
+        <button id="receiptButton">Upload receipt</button>
+        <div id="verificationResult"></div>
+      </article>
+    </section>
+    <section id="explorer" class="page">
+      <article class="panel"><h3>Public transparency log</h3><div id="leafTable" class="table-wrap"></div></article>
+    </section>
+    <section id="monitor" class="page">
+      <article class="panel"><div class="panel-heading"><h3>Independent monitor</h3><button id="runMonitor">Run reconciliation</button></div><div id="monitorResult"></div></article>
+    </section>
+    <section id="attack" class="page">
+      <article class="panel"><h3>Isolated insider attack simulator</h3><p class="muted">Each attack runs inside a database savepoint, produces monitor evidence, and rolls back its record changes. Only the demo audit event and alert remain.</p>
+        <div class="button-grid attack-grid"><button data-attack="database">Modify record data</button><button data-attack="deletion">Delete record</button><button data-attack="backdating">Backdate issuance</button><button data-attack="ledger">Alter ledger leaf</button><button data-attack="reorder">Reorder ledger</button><button data-attack="split-view">Split-view checkpoint</button></div>
+        <div id="attackEvidence" class="attack-evidence" aria-live="polite"></div>
+        <div id="attackResult"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
